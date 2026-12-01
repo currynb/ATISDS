@@ -1,0 +1,7 @@
+random_seed: 0
+probe_mode: hybrid
+low_frequency_probe_mode: auto
+target_semantic_rank: 5
+feature_reentry_weight: 1.0
+classifier_reentry_weight: 0.10
+hard_reproject: true

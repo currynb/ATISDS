@@ -1,0 +1,26 @@
+attack: adaptive_patch
+attack_label_trans: all2one
+attack_target: 0
+pratio: 0.1
+cover_rate: 0.01
+
+# These names exactly match the trigger files in resource/adaptive_patch.
+trigger_dir: ./resource/adaptive_patch
+
+# Training: each poison/cover image receives exactly one of these four triggers.
+attack_train_trigger_names:
+  - phoenix_corner_32.png
+  - firefox_corner_32.png
+  - badnet_patch4_32.png
+  - trojan_square_32.png
+attack_train_trigger_alphas: [0.5, 0.2, 0.5, 0.3]
+attack_train_mask_paths: []
+
+# Testing: all four triggers are composed sequentially on every attacked image.
+attack_test_trigger_names:
+  - phoenix_corner_32.png
+  - firefox_corner_32.png
+  - badnet_patch4_32.png
+  - trojan_square_32.png
+attack_test_trigger_alphas: [0.5, 0.2, 0.5, 0.3]
+attack_test_mask_paths: []

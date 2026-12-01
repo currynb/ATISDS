@@ -1,0 +1,20 @@
+{
+  "origin": "user-provided LMR repository snapshot",
+  "original_files_modified": false,
+  "files": {
+    "LMR.py": "2404543975d838001a101d2bd06856ee15c3d97a8b363c5f7713bfb0034eaa1f",
+    "LMR_backdoor_localization.py": "39cb33438cfc24f65e7e100c89b621ce5bb79ac0745bd147f40bf1bb9beed756",
+    "README.md": "66e89b56e49a1b9d95c10b20fccbec5d38da30bceab811d4b25416bd9d009886",
+    "requirements.txt": "33b899f6627ece2842828a29e9c8247d90e84bcc0fee3a3fb7230d26e2a56937",
+    "lmr_defense/__init__.py": "479043f0793d9f6a33e8eea988f896ad7319df583d23080a67e167d547d4ed29",
+    "lmr_defense/config.py": "4fd88918ef7af78c9f4b2120657120b15acd29cb4a8e293628c75d88e10fd856",
+    "lmr_defense/data.py": "647425a370f9bbb85661b1b207cebfd6362ea24edd507b3ed23d5af7c6f70e2f",
+    "lmr_defense/evaluation.py": "cd6c425f5850f021dc9c4c4646f96565c3d4e8a6b900426837bfdaff853b284d",
+    "lmr_defense/losses.py": "0e27cab7bd09d3b79c84759c496bdd3419973bd35c8e86bbf89a8e4220d9db50",
+    "lmr_defense/masking.py": "3e97fac2bf0a1c134d20f5b9201233e121e43a7cd4e0bf1751b86bfb797636ef",
+    "lmr_defense/modeling.py": "66fdaf52952c764693c975383d61535844024db0acd459c9ed1b46016a553e51",
+    "lmr_defense/pipeline.py": "a3e62125c6d2ec2ee8c0fefad62284a4aebbb3fae936c97c1060aa66518f53f5",
+    "lmr_defense/runtime.py": "aefd758834423ff0b3eadc3b0d1da6391a196cf3ccdfe4f9e224720d1637410c",
+    "lmr_defense/theory.py": "d514dea95fd11446da3af4a09ae482a400f5d3301af7957f8fa8dc28e7bcf4f5"
+  }
+}

@@ -1,0 +1,4 @@
+# Isolates the initial W' = W(I - B diag(alpha) B^T) operation.
+# Probe generation, ranking, alpha learning/gating and recovery constraints remain.
+random_seed: 0
+selective_projection: false

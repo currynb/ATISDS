@@ -1,0 +1,3 @@
+random_seed: 0
+probe_mode: individual
+low_frequency_probe_mode: "off"

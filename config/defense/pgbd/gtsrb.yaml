@@ -1,0 +1,9 @@
+dataset: gtsrb
+model: preactresnet18
+bottleneck: layer4.1.conv2
+batch_size: 16
+ratio: 0.05
+epochs: 35
+lr: 1.0e-4
+knn_k: 3
+lambda_pav: 10.0

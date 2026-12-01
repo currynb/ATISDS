@@ -1,0 +1,10 @@
+{
+  "adaptive_blend_cifar100_demo": {
+    "dataset": "cifar100",
+    "candidates": ["default", "projection_full_seed0_soft_projection_v1"]
+  },
+  "adaptive_blend_tiny_demo": {
+    "dataset": "tiny",
+    "candidates": ["default", "projection_full_seed0_soft_projection_v1"]
+  }
+}

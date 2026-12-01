@@ -1,0 +1,19 @@
+# Install a matching torch/torchvision pair separately; see README.
+numpy==1.24.4
+PyYAML==6.0.2
+pandas==1.5.3
+matplotlib==3.7.5
+Pillow==10.4.0
+tqdm==4.66.5
+scipy==1.10.1
+scikit-learn==1.3.2
+opencv-python-headless==4.10.0.84
+imageio==2.35.1
+numba==0.58.1
+kornia==0.6.12
+pytorch-wavelets==1.3.0
+PyWavelets==1.4.1
+requests==2.32.3
+tensorboardX==2.6.2.2
+bchlib==2.1.3
+scikit-image==0.21.0

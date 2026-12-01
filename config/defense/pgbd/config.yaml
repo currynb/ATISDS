@@ -1,0 +1,46 @@
+# PGBD (ICCV 2025) BackdoorBench adapter: prototype/PAV branch.
+device: cuda:0
+pin_memory: true
+non_blocking: true
+dataset_path: ./data
+dataset: cifar10
+model: preactresnet18
+batch_size: 16
+num_workers: 4
+random_seed: 0
+
+# Reserve 5% clean training data; 20% of that subset is held out only for
+# checkpoint selection. bd_test is never used for training or selection.
+ratio: 0.05
+index:
+val_ratio: 0.20
+
+epochs: 35
+lr: 1.0e-4
+momentum: 0.9
+weight_decay: 1.0e-4
+
+# Prototype-guided activation-space manipulation.
+lambda_pav: 10.0
+use_gt_loss: true
+use_pav_loss: true
+loss_type: l1_cos
+knn_k: 3
+prototype_samples_per_class: 64
+activation_pool_size: 4
+bottleneck: auto
+
+# Set a non-negative target explicitly for target-aware PGBD. With -1 the
+# adapter reads record/<result_file>/info.pickle. no_target avoids target data.
+target_label: -1
+no_target: false
+
+update_pav: false
+update_gap: 5
+# Official optional slow-update controls. When disabled, refreshed values
+# replace the previous prototype/PAV banks directly.
+delta: 0.75
+weight_proto: false
+weight_pav: false
+max_grad_norm: 0.0
+frequency_save: 0

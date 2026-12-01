@@ -1,0 +1,14 @@
+attack: adaptive_blend
+attack_label_trans: all2one
+attack_target: 0
+pratio: 0.1
+cover_rate: 0.01
+
+# Full-image blending trigger. Training randomly removes grid pieces; testing
+# uses the complete trigger.
+attack_trigger_img_path: ./resource/adaptive_blend/hello_kitty.png
+attack_train_blended_alpha: 0.2
+attack_test_blended_alpha: 0.2
+pieces: 16
+mask_rate: 0.5
+adaptive_mask_seed: 0

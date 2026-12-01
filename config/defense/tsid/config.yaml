@@ -1,0 +1,95 @@
+# TSID-v2 default configuration for CIFAR-10 / PreActResNet18.
+device: cuda:0
+pin_memory: true
+non_blocking: true
+amp: false
+dataset_path: ./data
+dataset: cifar10
+model: preactresnet18
+batch_size: 64
+num_workers: 4
+random_seed: 0
+frequency_save: 0
+ratio: 0.05
+index: null
+
+# Set this explicitly in the known-target threat model.
+target_label: -1
+
+# Probe construction: individual | universal | hybrid.
+probe_mode: hybrid
+cf_eps: 0.10
+cf_step_size: 0.005
+cf_steps: 50
+cf_random_start: false
+cf_confidence: 0.80
+cf_max_per_class: 100
+cf_min_total: 64
+cf_batches: 0
+
+# Shared universal target probe.
+uap_steps: 200
+uap_step_size: 0.005
+uap_eps: 0.10
+uap_random_start: false
+uap_l2_weight: 0.01
+uap_tv_weight: 0.01
+uap_log_interval: 25
+
+# Target-semantic removal and target-aware direction selection.
+target_semantic_rank: 5
+shared_rank: 4
+candidate_rank: 16
+delta_min_norm: 1.0e-6
+class_mean_weight: 1.0
+score_consensus_weight: 0.35
+score_positive_weight: 0.15
+score_alignment_weight: 0.40
+score_singular_weight: 0.10
+min_consensus: 0.15
+min_positive_fraction: 0.60
+min_target_alignment: 0.20
+
+# Soft classifier projection.
+alpha_steps: 300
+alpha_batch_size: 256
+alpha_lr: 0.01
+alpha_init: 0.30
+alpha_clean_weight: 1.0
+alpha_target_clean_weight: 4.0
+alpha_recover_weight: 2.0
+alpha_margin_weight: 0.5
+alpha_distill_weight: 1.0
+alpha_sparsity_weight: 0.20
+alpha_min_recover_improvement: 0.03
+alpha_min_mean_strength: 0.05
+recover_margin: 1.0
+distill_temperature: 2.0
+
+# Recovery fine-tuning.
+epochs: 10
+finetune_scope: all
+backbone_lr: 2.0e-5
+late_lr: 1.0e-4
+head_lr: 5.0e-4
+late_layer_patterns: layer4,stage4,features.7,block4,blocks.3
+wd: 5.0e-4
+sgd_momentum: 0.9
+freeze_bn_stats: true
+freeze_bn_affine: false
+clean_ce_weight: 1.0
+target_clean_weight: 4.0
+cf_recover_weight: 0.75
+cf_margin_weight: 0.25
+distill_weight: 1.5
+feature_preserve_weight: 0.25
+feature_reentry_weight: 1.0
+classifier_reentry_weight: 0.10
+hard_reproject: true
+
+# Checkpoint selection uses only reserved clean data and synthetic probes.
+selection_cf_target_weight: 1.0
+selection_cf_error_weight: 0.5
+selection_acc_tradeoff: 2.0
+selection_target_tradeoff: 1.0
+eval_bd_each_epoch: false

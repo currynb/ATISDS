@@ -1,0 +1,14 @@
+{
+  "cifar10": [
+    "adaptive_blend_cifar10_preactresnet18", "adaptive_patch_cifar10_preactresnet18",
+    "badnet_demo", "blended_demo", "bpp_demo", "lf_demo", "ssba_demo", "wanet_demo"
+  ],
+  "cifar100": [
+    "adaptive_blend_cifar100_demo", "adaptive_patch_cifar100_demo", "badnet_cifar100_demo",
+    "blended_cifar100_demo", "bpp_cifar100_demo", "lf_cifar100_demo", "ssba_cifar100_demo", "wanet_cifar100_demo"
+  ],
+  "tiny": [
+    "adaptive_blend_tiny_demo", "adaptive_patch_tiny_demo", "badnet_tiny_demo", "blended_tiny_demo",
+    "bpp_tiny_demo", "lf_tiny_demo", "ssba_tiny_demo", "wanet_tiny_demo"
+  ]
+}

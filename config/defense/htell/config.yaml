@@ -1,0 +1,38 @@
+# BackdoorBench runtime
+device: cuda:0
+pin_memory: true
+non_blocking: true
+dataset_path: ./data
+dataset: cifar10
+result_file: null
+batch_size: 128
+num_workers: 4
+model: preactresnet18
+random_seed: 0
+checkpoint_load: null
+checkpoint_save: null
+log: null
+
+# HTell probing
+htell_num_probes: 4096
+htell_probe_batch_size: 1024
+htell_restarts: 4
+htell_probe_mode: mixed
+
+# clean: use clean_train features from attack_result.pt
+# noise: preserve the original random-image feature estimation idea
+# mixed: use half clean features and half random-image features
+htell_feature_source: clean
+htell_feature_samples: 2000
+htell_noise_batch_size: 128
+htell_probe_scale: 1.0
+htell_bootstrap_jitter: 0.25
+htell_std_floor_ratio: 0.05
+htell_nonnegative_ratio: 0.995
+htell_temperature: 1.0
+
+# Dimensionless ratio relative to the uniform class response 1/num_classes.
+htell_threshold: 3.0
+htell_min_agreement: 0.50
+htell_topk: 5
+validate_clean: true

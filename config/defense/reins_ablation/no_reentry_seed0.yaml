@@ -1,0 +1,4 @@
+random_seed: 0
+feature_reentry_weight: 0.0
+classifier_reentry_weight: 0.0
+hard_reproject: false

@@ -1,0 +1,17 @@
+Third-party notices
+
+BackdoorBench-derived framework code: https://github.com/SCLBD/BackdoorBench
+Its Creative Commons Attribution-NonCommercial 4.0 license is retained in LICENSE.
+This does not assign a new license to separately sourced code or ATISDS additions.
+
+ULRL: https://github.com/naymyatmin/ULRL
+The original MIT license is retained in utils/defense_utils/ulrl/ULRL_LICENSE.txt.
+
+LMR: author-supplied source snapshot under utils/defense_utils/lmr_upstream.
+Its source manifest is used by the adapter at runtime. No standalone upstream
+LICENSE was supplied with that snapshot; no new license is assigned here.
+
+Dataset adapters and SSBA/operator helpers retain their original copyright,
+source URLs and license notices in their file headers. Small trigger patterns
+are retained from the attack resource tree. External datasets and ReFool
+reflection images are not distributed and retain their providers' terms.

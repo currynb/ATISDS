@@ -1,0 +1,4 @@
+# No-b / No-projection ablation
+
+# 正常估计 b 和 alpha，但强制安全验证拒绝投影
+alpha_min_recover_improvement: 1.01
