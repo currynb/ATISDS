@@ -90,7 +90,7 @@ def index_file(case, output):
 def prepare(args):
     rows=cases(args)
     output=ROOT/'analysis/output/paper'/args.tag/args.suite
-    base=yaml.safe_load((ROOT/'config/defense/tsid/config.yaml').read_text())
+    base=yaml.safe_load((ROOT/'config/defense/atisds/config.yaml').read_text())
     record_map=defaultdict(list)
     for case in rows:
         config=dict(base, dataset=case['dataset'], model=case['model'], dataset_path='./data',
@@ -107,7 +107,7 @@ def prepare(args):
         if case['result_file'] not in record_map[case['dataset']]: record_map[case['dataset']].append(case['result_file'])
     dump(output/'records.json',dict(record_map))
     dump(output/'plan.json',{'suite':args.suite,'cases':rows,'checkpoint_seed':0,
-                           'data_and_weights_in_repository':False,'source_core_sha256':hashlib.sha256((ROOT/'defense/htell_tsid_robust_target.py').read_bytes()).hexdigest()})
+                           'data_and_weights_in_repository':False,'source_core_sha256':hashlib.sha256((ROOT/'defense/atisds.py').read_bytes()).hexdigest()})
     return rows,output
 
 
@@ -146,7 +146,7 @@ def run_at_isds(rows,args):
             continue
         if destination.exists():raise ValueError('Preserving incomplete existing output; select a new --tag and run name, or archive your interrupted run: '+str(destination))
         subprocess.run([sys.executable,'defense/atisds.py','--result_file',c['result_file'],
-                        '--yaml_path','config/defense/tsid/config.yaml','--exp_yaml_path',c['config']],cwd=ROOT,check=True)
+                        '--yaml_path','config/defense/atisds/config.yaml','--exp_yaml_path',c['config']],cwd=ROOT,check=True)
 
 
 def collect(rows,output):

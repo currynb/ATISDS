@@ -2,7 +2,7 @@
 
 Code for **Backdoor Purification via Attack-Target Identification and Selective Direction Suppression**.
 
-The defense entry point is `defense/atisds.py`. Run all commands from the repository root.
+The complete defense implementation and entry point is `defense/atisds.py`, with public class `ATISDS` and default configuration `config/defense/atisds/config.yaml`. Run all commands from the repository root.
 
 [中文使用说明](README_zh.md) · [Complete reproduction commands](docs/REPRODUCING.md)
 
@@ -42,6 +42,8 @@ python scripts/paper.py report --suite main
 Defaults: PreActResNet18, all-to-one target 0, poisoning ratio 10%, trusted clean **training** subset 5%, attack seed 0 and defense seed 0. ATISDS receives `target_label=-1` and must infer the target; the known attack target is used for attack generation and final scoring. Generated names, configs, trusted indices and plans are explicit in `analysis/output/paper/paper_v1/main/`.
 
 One generated checkpoint is `record/badnet_cifar10_preactresnet18_seed0_paper_p100/attack_result.pt`; its default ATISDS output is `record/<result_file>/defense/tsid_v2/paper_v1_full_seed0/`. Keep the **entire attack record**, including poisoned image folders: `attack_result.pt` references those files.
+
+For compatibility with saved experiments, `tsid_v2` remains the result storage name and `TSID-v3` the artifact format tag. New summaries also identify the method as `method_name: ATISDS`. `defense/htell_tsid_robust_target.py` forwards old commands to the ATISDS implementation.
 
 Use a distinct `--attack_tag` when changing attack training settings and a distinct `--tag` for a different defense protocol. Existing incomplete outputs are preserved. `--train_epochs` is only for a smoke check and does not reproduce the paper's training schedule.
 

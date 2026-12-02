@@ -3,17 +3,17 @@ import argparse
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from defense.htell_tsid_robust_target import tsid_v2, find_last_linear, LinearInputTap
+from defense.atisds import ATISDS, find_last_linear, LinearInputTap
 from utils.aggregate_block.fix_random import fix_random
 from utils.defense_utils.comparison_io import write_json, sha256
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    tsid_v2.add_arguments(parser)
+    ATISDS.add_arguments(parser)
     parser.add_argument('--output_json',required=True)
     args=parser.parse_args()
-    method=tsid_v2(args)
+    method=ATISDS(args)
     method.set_logger()
     fix_random(method.args.random_seed)
     checkpoint=Path('record')/method.args.result_file/'attack_result.pt'

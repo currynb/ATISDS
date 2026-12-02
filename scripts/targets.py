@@ -26,7 +26,7 @@ def main(argv=None):
     if not 0<args.ratio<=1 or args.seed<0 or not args.tag.replace('_','').replace('-','').isalnum():p.error('Invalid ratio/seed/tag')
     records=json.loads((ROOT/args.records).read_text())
     output=ROOT/'analysis/output/paper_targets'/args.tag
-    source_files={'atisds':['defense/atisds_target.py','defense/htell_tsid_robust_target.py','config/defense/tsid/config.yaml'],
+    source_files={'atisds':['defense/atisds_target.py','defense/atisds.py','config/defense/atisds/config.yaml'],
                   'htell_noise':['defense/htell.py','config/defense/htell/config.yaml'],
                   'lmr':['analysis/lmr_source_suite.py','utils/defense_utils/lmr_migration.py'],
                   'ulrl':['analysis/ulrl_target_44.py','utils/defense_utils/ulrl_target_only.py']}[args.method]
@@ -54,7 +54,7 @@ def main(argv=None):
             method_dir='lmr_source' if args.method=='lmr' else 'ulrl' if args.method=='ulrl' else args.method
             prediction=record/'detection'/method_dir/(label if args.method in ('lmr','ulrl') else args.tag)/'prediction.json'
             if args.action=='run' and args.method in ('atisds','htell_noise') and not prediction.exists():
-                source=ROOT/('config/defense/tsid/config.yaml' if args.method=='atisds' else 'config/defense/htell/config.yaml')
+                source=ROOT/('config/defense/atisds/config.yaml' if args.method=='atisds' else 'config/defense/htell/config.yaml')
                 cfg=yaml.safe_load(source.read_text())
                 cfg.update(dataset=dataset,model='preactresnet18',random_seed=args.seed,ratio=args.ratio,
                            index=indices[dataset],device=args.device,target_label=-1)

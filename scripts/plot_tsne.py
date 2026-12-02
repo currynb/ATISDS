@@ -29,7 +29,7 @@ def main():
     from analysis.tacc_preservation import CleanImages,TriggerImages,normalize_state
     from utils.aggregate_block.model_trainer_generate import generate_cls_model
     from utils.defense_utils.comparison_io import torch_load,sha256,write_json
-    from defense.htell_tsid_robust_target import find_last_linear,LinearInputTap,forward_with_feature
+    from defense.atisds import find_last_linear,LinearInputTap,forward_with_feature
     if args.clean_samples<1 or args.triggered_samples<1:p.error('Positive sample counts required')
     attack_path=ROOT/'record'/args.result_file/'attack_result.pt'
     defense_path=attack_path.parent/'defense/tsid_v2'/args.run_name/'defense_result.pt'

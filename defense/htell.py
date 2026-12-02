@@ -4,7 +4,7 @@
 HTell for BackdoorBench.
 
 This file adapts the original HTell head-random-probing implementation to the
-BackdoorBench project layout used by defense/htell_tsid_robust_target.py.
+BackdoorBench project layout used by defense/atisds.py.
 
 Key integration changes:
 1. Load record/<result_file>/attack_result.pt with load_attack_result.

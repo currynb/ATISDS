@@ -56,7 +56,7 @@ def build_jobs(config, work_dir, python):
         base = {key: value for key, value in base.items() if key not in RESERVED}
     common = dict(base)
     common.update(config.get("settings", {}))
-    script = resolve(config.get("defense_script", "defense/htell_tsid_robust_target.py"))
+    script = resolve(config.get("defense_script", "defense/atisds.py"))
     jobs, groups, paths = [], set(), set()
     for index, experiment in enumerate(config["experiments"]):
         dataset, attack = experiment["dataset"], experiment["attack"]

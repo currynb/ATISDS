@@ -148,7 +148,7 @@ def prepare(args,run=False):
                     'reference_sha256':sha256(reference),'attack_path':str(attack_path),'attack_sha256':sha256(attack_path),
                     'index':str(frozen),'index_sha256':sha256(frozen),'config':str(config_path),
                     'config_sha256':sha256(config_path),'output_dir':str(destination),'seed':args.seed,
-                    'native_sha256':sha256(ROOT/'defense/htell_tsid_robust_target.py'),
+                    'native_sha256':sha256(ROOT/'defense/atisds.py'),
                     'evaluation_sha256':sha256(Path(evaluation.__file__)),
                     'launcher_sha256':sha256(Path(__file__))}
                 fixed_json(jobfile,job)
@@ -171,7 +171,7 @@ def prepare(args,run=False):
 def worker(job_path):
     job=json.loads(job_path.read_text(encoding='utf-8'))
     if job['variant'] not in VARIANTS: raise ValueError('Invalid control variant')
-    for path,key in ((ROOT/'defense/htell_tsid_robust_target.py','native_sha256'),
+    for path,key in ((ROOT/'defense/atisds.py','native_sha256'),
                      (Path(evaluation.__file__),'evaluation_sha256'),
                      (Path(__file__),'launcher_sha256'),(Path(job['reference']),'reference_sha256'),
                      (Path(job['attack_path']),'attack_sha256'),(Path(job['index']),'index_sha256'),
@@ -182,8 +182,8 @@ def worker(job_path):
     if destination.resolve()!=expected.resolve() or destination.exists():
         raise ValueError('Preserving existing or unexpected defense output')
     reference=torch_load(Path(job['reference']))
-    from defense.htell_tsid_robust_target import tsid_v2
-    method=tsid_v2(argparse.Namespace(result_file=job['result_file'],yaml_path='config/defense/tsid/config.yaml',
+    from defense.atisds import ATISDS
+    method=ATISDS(argparse.Namespace(result_file=job['result_file'],yaml_path='config/defense/atisds/config.yaml',
         exp_yaml_path=job['config']))
     if Path(method.args.save_path).resolve()!=destination.resolve(): raise ValueError('Native defense output path differs')
     target=int(reference['target_label'])

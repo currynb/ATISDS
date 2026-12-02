@@ -1,4 +1,4 @@
-"""Run the full HTell/TSID defense with a new trusted-clean ratio.
+"""Run the full ATISDS defense with a new trusted-clean ratio.
 
 Read existing attack checkpoints. The native clean_train sampler selects exactly
 floor(N*ratio) images using the defense seed; old 5% indices are never passed in.
@@ -57,7 +57,7 @@ def results_dir(record,args):
 
 
 def default_config(args):
-    tree = ast.parse((ROOT/'defense/htell_tsid_robust_target.py').read_text(encoding='utf-8'))
+    tree = ast.parse((ROOT/'defense/atisds.py').read_text(encoding='utf-8'))
     node = next(n for n in tree.body if isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name) and n.target.id=='DEFAULTS')
     config = ast.literal_eval(node.value)
     config.update(yaml.safe_load(resolve(args.base_config).read_text(encoding='utf-8')) or {})
@@ -146,7 +146,7 @@ def prepare(args):
 
 
 def command(record,args):
-    return [sys.executable,'defense/htell_tsid_robust_target.py','--result_file',record['result_file'],
+    return [sys.executable,'defense/atisds.py','--result_file',record['result_file'],
             '--yaml_path',args.base_config,'--exp_yaml_path',portable(config_path(record,args))]
 
 
@@ -177,7 +177,7 @@ def checked_summary(record,args):
 def execute(record,args):
     directory = results_dir(record,args)
     protocol = dict(record,config_sha256=sha256(config_path(record,args)),
-        defense_sha256=sha256(ROOT/'defense/htell_tsid_robust_target.py'))
+        defense_sha256=sha256(ROOT/'defense/atisds.py'))
     control = ROOT/'utils/defense_utils/projection_control.py'
     if control.exists(): protocol['control_sha256']=sha256(control)
     state = config_path(record,args).with_suffix('.protocol.json')
@@ -250,7 +250,7 @@ def main(argv=None):
     parser.add_argument('--ratio',type=float,default=.01)
     parser.add_argument('--seed',type=int,default=0)
     parser.add_argument('--device',default='cuda:0')
-    parser.add_argument('--base_config',default='config/defense/tsid/config.yaml')
+    parser.add_argument('--base_config',default='config/defense/atisds/config.yaml')
     parser.add_argument('--reference_run',default='auto')
     parser.add_argument('--batch_size',type=int)
     parser.add_argument('--num_workers',type=int)

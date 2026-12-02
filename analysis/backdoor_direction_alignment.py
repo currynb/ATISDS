@@ -337,7 +337,7 @@ def run(args):
         import torch
     except ImportError as exc:
         raise ValueError("Run in the original experiment environment with PyTorch/torchvision; JSON summaries alone cannot compute feature alignment") from exc
-    from defense.htell_tsid_robust_target import tsid_v2, LinearInputTap, forward_with_feature, normalize_state_dict_keys
+    from defense.atisds import ATISDS, LinearInputTap, forward_with_feature, normalize_state_dict_keys
     from utils.aggregate_block.model_trainer_generate import generate_cls_model
     from utils.aggregate_block.fix_random import fix_random
 
@@ -361,7 +361,7 @@ def run(args):
                  save_path=str(output), log=str(output), checkpoint_save=str(output))
     # The defense constructor replaces args.__dict__; SimpleNamespace makes
     # that attribute read-only, unlike its original argparse.Namespace input.
-    method = tsid_v2(argparse.Namespace(**saved))
+    method = ATISDS(argparse.Namespace(**saved))
     fix_random(args.seed)
     model = generate_cls_model(attack["model_name"], attack["num_classes"])
     model.load_state_dict(normalize_state_dict_keys(attack["model"]), strict=True)

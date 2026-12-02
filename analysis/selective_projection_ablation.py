@@ -147,8 +147,8 @@ def prepare_record(name, args):
 
 
 def command(record, variant, args):
-    return [sys.executable, 'defense/htell_tsid_robust_target.py', '--result_file', record['result_file'],
-            '--yaml_path', 'config/defense/tsid/config.yaml', '--exp_yaml_path', portable(config_path(record, variant, args))]
+    return [sys.executable, 'defense/atisds.py', '--result_file', record['result_file'],
+            '--yaml_path', 'config/defense/atisds/config.yaml', '--exp_yaml_path', portable(config_path(record, variant, args))]
 
 
 def validate_finished_outputs(directory, record, variant, args):
@@ -213,7 +213,7 @@ def archive_interrupted(directory, record, previous, reason):
 def execute(record, variant, args):
     directory = results_dir(record, variant, args)
     protocol = dict(record, config_sha256=sha256(config_path(record, variant, args)),
-                    defense_sha256=sha256(ROOT / 'defense/htell_tsid_robust_target.py'),
+                    defense_sha256=sha256(ROOT / 'defense/atisds.py'),
                     control_sha256=sha256(ROOT / 'utils/defense_utils/projection_control.py'))
     state = config_path(record, variant, args).with_suffix('.protocol.json')
     previous = json.loads(state.read_text(encoding='utf-8')) if state.exists() else None
