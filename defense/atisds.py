@@ -3357,11 +3357,6 @@ class ATISDS(defense):
         return self.mitigation()
 
 
-# Compatibility aliases for existing scripts; ATISDS is the public class name.
-tsid_v2 = ATISDS
-tsid = ATISDS
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="ATISDS: Attack-Target Identification and Selective Direction Suppression"

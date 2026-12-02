@@ -33,7 +33,7 @@ python scripts/paper.py report --suite main
 主实验输出：`analysis/output/paper/paper_v1/main/results.csv`。
 后门模型位于 `record/<任务名>/attack_result.pt`，防御权重位于 `record/<任务名>/defense/tsid_v2/paper_v1_full_seed0/defense_result.pt`。保存攻击结果时应保留整个任务目录，权重文件还会引用其中的投毒图像文件。
 
-为兼容已有实验，结果目录继续使用 `tsid_v2`，工件格式标识继续使用 `TSID-v3`；新摘要同时保存 `method_name: ATISDS`。旧文件 `defense/htell_tsid_robust_target.py` 仅将旧命令转发给 ATISDS 实现。
+为兼容已有实验，结果目录继续使用 `tsid_v2`，工件格式标识继续使用 `TSID-v3`；新摘要同时保存 `method_name: ATISDS`。
 
 ## 复现实验入口
 

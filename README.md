@@ -43,7 +43,7 @@ Defaults: PreActResNet18, all-to-one target 0, poisoning ratio 10%, trusted clea
 
 One generated checkpoint is `record/badnet_cifar10_preactresnet18_seed0_paper_p100/attack_result.pt`; its default ATISDS output is `record/<result_file>/defense/tsid_v2/paper_v1_full_seed0/`. Keep the **entire attack record**, including poisoned image folders: `attack_result.pt` references those files.
 
-For compatibility with saved experiments, `tsid_v2` remains the result storage name and `TSID-v3` the artifact format tag. New summaries also identify the method as `method_name: ATISDS`. `defense/htell_tsid_robust_target.py` forwards old commands to the ATISDS implementation.
+For compatibility with saved experiments, `tsid_v2` remains the result storage name and `TSID-v3` the artifact format tag. New summaries also identify the method as `method_name: ATISDS`.
 
 Use a distinct `--attack_tag` when changing attack training settings and a distinct `--tag` for a different defense protocol. Existing incomplete outputs are preserved. `--train_epochs` is only for a smoke check and does not reproduce the paper's training schedule.
 
